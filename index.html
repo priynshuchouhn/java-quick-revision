@@ -2303,6 +2303,25 @@ const MAP = [
 ];
 
 const TITLES = {"dsa#array": "Array", "dsa#backtracking": "Backtracking", "dsa#binary-search": "Binary Search", "dsa#bits": "Bit Manipulation", "dsa#dp": "Dynamic Programming", "dsa#graphs": "Graphs", "dsa#greedy": "Greedy Algorithms", "dsa#hashing": "Hashing", "dsa#heap": "Heap / Priority Queue", "dsa#intervals": "Intervals", "dsa#linked-list": "Linked List", "dsa#queue": "Queue", "dsa#sliding-window": "Sliding Window", "dsa#sorting": "Sorting", "dsa#stack": "Stack", "dsa#string": "String", "dsa#tree": "Tree", "dsa#trie": "Trie", "dsa#two-pointer": "Two Pointer", "hld#apis": "APIs & Real-Time", "hld#availability": "Availability & Fault Tolerance", "hld#caching": "Caching Patterns", "hld#consensus": "Consensus, Locks & Clocks", "hld#consistency": "CAP & Consistency", "hld#delivery": "Delivery, Retries & Outbox", "hld#deployment": "Deployment, Cloud & Recovery", "hld#edge": "CDN, Proxies & API Gateway", "hld#hashing": "Consistent Hashing", "hld#loadbalancing": "Load Balancing & Autoscaling", "hld#messaging": "Queues & Kafka", "hld#microservices": "Microservices", "hld#observability": "Observability & SLOs", "hld#problems": "Design problems", "hld#replication": "Replication, Sharding & Scaling a DB", "hld#resilience": "Resilience & Rate Limiting", "hld#sagas": "Sagas, CQRS & Event Sourcing", "hld#scaling": "Scaling & Performance", "lld#api": "API Component Design", "lld#behavioral": "Strategy, State, Observer, Command", "lld#behavioral2": "More Behavioural Patterns", "lld#building": "Builder, Prototype & Pool", "lld#concurrency": "Thread Safety Basics", "lld#concurrency2": "Executors, Queues & Collections", "lld#creational": "Singleton & Factories", "lld#elevator": "Design: Elevator System", "lld#errors": "Exceptions & Resources", "lld#immutability": "Immutability & Value Objects", "lld#layers": "Controller, Service, Repository", "lld#modelling": "From Requirements to Classes", "lld#notifications": "Design: Notification System", "lld#oop": "OOP: The Four Pillars", "lld#parkinglot": "Design: Parking Lot", "lld#ratelimiter": "Design: Rate Limiter", "lld#rbac": "Design: RBAC", "lld#relations": "Interfaces, Composition & Coupling", "lld#seatbooking": "Design: BookMyShow Seats", "lld#solid": "SOLID Principles", "lld#splitwise": "Design: Splitwise", "lld#structural": "Adapter, Decorator, Facade, Proxy", "lld#uml": "UML You Will Actually Use", "spring-boot#actuator": "Actuator & Observability", "spring-boot#annotations": "Annotations: How They Work", "spring-boot#aop": "AOP & Proxies", "spring-boot#beans": "Beans, IoC & Dependency Injection", "spring-boot#build": "Build Tools", "spring-boot#cloud": "Spring Cloud: Many Services", "spring-boot#config": "Configuration & Profiles", "spring-boot#deployment": "Deployment", "spring-boot#errors": "Errors, Filters & Converters", "spring-boot#fetching": "Relationships & N+1", "spring-boot#hibernate": "Hibernate ORM", "spring-boot#intro": "Spring & Your First Boot App", "spring-boot#jpa": "Spring Data JPA", "spring-boot#jwt": "JWT & OAuth2", "spring-boot#kafka": "Kafka in Code", "spring-boot#mvc": "Spring MVC & Layers", "spring-boot#rest": "REST API Design", "spring-boot#runtime": "JVM, Native & Upgrades", "spring-boot#security": "Spring Security Basics", "spring-boot#startup": "Startup, Auto-Config & Events", "spring-boot#testing": "Testing", "spring-boot#transactions": "Transactions", "spring-boot#validation": "Validation, Async & Safe Writes", "sql#concurrency": "MVCC & Locking Inside", "sql#ctes": "Common Table Expressions", "sql#joins": "Joins", "sql#normalization": "Normalization", "sql#optimization": "Query Optimization", "sql#select": "SELECT Fundamentals", "sql#subqueries": "Subqueries", "sql#transactions": "Transactions", "sql#views-indexes": "Views & Indexes", "sql#windows": "Window Functions"};   // topic names in the other guides
+// Quiz questions for topics without a word list: { topic id: [[question, right answer, wrong, wrong, wrong]] }.
+const QUIZ = {
+strings: [["What does `s.toUpperCase()` do to `s`?", "Nothing, it returns a new string", "Changes it in place", "Changes it only in the pool", "Throws an exception"],
+  ["You join 10,000 pieces of text in a loop. What do you use?", "StringBuilder", "+ on a String", "StringBuffer", "String.intern()"],
+  ["`String a = \"hi\"; String c = new String(\"hi\");` What is `a == c`?", "false", "true", "It does not compile", "It depends on the JVM"],
+  ["What is the length of `\"a,b,,\".split(\",\")`?", "2", "4", "3", "5"],
+  ["What does `intern()` return?", "The pool’s copy of the text", "A new copy on the heap", "The hash code", "A char array"]],
+maps: [["You need the nearest key below 12. Which map?", "TreeMap", "HashMap", "LinkedHashMap", "ConcurrentHashMap"],
+  ["Which map makes an LRU cache easy?", "LinkedHashMap", "TreeMap", "EnumMap", "Hashtable"],
+  ["When does a `TreeSet` see two items as the same?", "When the comparison gives 0", "When their hash codes match", "When == is true", "Never"],
+  ["Many threads count hits in a `ConcurrentHashMap`. What is safe?", "merge()", "get() and then put()", "containsKey() and then put()", "size()"],
+  ["What does `poll()` do on an empty queue?", "Returns null", "Throws an exception", "Waits for an item", "Returns 0"]],
+versions: [["Which version made virtual threads final?", "Java 21", "Java 8", "Java 11", "Java 17"],
+  ["Which version brought lambdas and streams?", "Java 8", "Java 11", "Java 17", "Java 5"],
+  ["Is `var` dynamic typing?", "No, the compiler fixes the type", "Yes, the type can change later", "Only in loops", "Only for fields"],
+  ["Where do virtual threads help most?", "Many tasks that wait for network or database", "Heavy calculations", "Sorting one big array", "Programs with one task"],
+  ["Which feature is part of Java 17?", "Sealed classes", "Scoped values", "Record patterns", "Sequenced collections"]],
+};
+
 // ---------- helpers ----------
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2348,8 +2367,9 @@ T.forEach(t => t.s.forEach((sec, si) => sec.b.forEach(b => {
   if (b.qa) b.qa.forEach(([ask, ans]) => { QA.push({ ti: t.i, ask, ans });
     add({ ti: t.i, kind: "qa", cue: plain(ask), right: plain(ans), front: plain(ask), back: plain(ans), k: "Interview question" }); });
 })));
+T.forEach(t => (QUIZ[t.id] || []).forEach(([ask, right, ...wrong]) => add({ ti: t.i, kind: "mcq", cue: plain(ask), right: plain(right), wrong: wrong.map(plain), k: "Pick the best answer" })));
 const inTopic = (it, ti) => it.ti === ti;
-const count = ti => ITEMS.filter(it => inTopic(it, ti)).length;
+const count = ti => ITEMS.filter(it => it.kind !== "mcq" && inTopic(it, ti)).length;
 function qaList(rows, openQ) {
   const w = el("div", "qas");
   rows.forEach(([ask, ans], i) => { const d = el("details", "qa", `<summary><span>${md(ask)}</span></summary><p>${md(ans)}</p>`); d.open = i === openQ; w.append(d); });
@@ -2589,6 +2609,7 @@ function startGame() {
   ask();
 }
 function options(it) {
+  if (it.wrong) return shuffle([it.right, ...it.wrong]);
   const same = k => k.toLowerCase() === it.right.toLowerCase();
   const uniq = list => [...new Set(list.map(x => x.right))].filter(k => !same(k));
   let near = uniq(ITEMS.filter(x => x.kind === it.kind && x.ti === it.ti));
@@ -2629,7 +2650,7 @@ $("#play").onclick = openGame; $("#g-close").onclick = () => game.close();
 // ---------- flashcards ----------
 let C = null;
 function startCards() {
-  const list = shuffle(poolFor(+cTopic.value));
+  const list = shuffle(poolFor(+cTopic.value).filter(it => it.kind !== "mcq"));
   C = { queue: list, total: list.length, known: 0, busy: false }; showCard();
 }
 function showCard() {
