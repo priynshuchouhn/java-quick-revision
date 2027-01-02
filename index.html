@@ -344,20 +344,16 @@
     .chips { top: -14px; }
     .sec { padding: 14px 14px 16px; border-radius: 14px; }
     .code pre { font-size: 12px; padding: 12px; }
-    dl.terms { grid-template-columns: 1fr; }
-    dl.terms dd { border-top: 0; padding-top: 0; }
-    dl.terms dt { background: none; padding-bottom: 2px; }
-    dl.terms dt:first-of-type + dd { border-top: 0; }
-    /* wide tables turn into stacked rows */
-    table.stack thead { display: none; }
-    table.stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
-    table.stack tr:first-child { border-top: 0; }
-    table.stack td { padding: 0; border: 0; }
-    table.stack td:first-child { flex: 1 1 50%; order: 1; }
-    table.stack td.cxc { flex: none; order: 2; }
-    table.stack td.cxc[data-l]::before { content: attr(data-l) " "; font: 500 10.5px var(--mono); color: var(--soft); text-transform: uppercase; }
-    table.stack td.wide { flex: 1 1 100%; order: 3; color: var(--soft); }
-    table.stack td.wide[data-l]::before { content: attr(data-l) ": "; font-size: 12px; font-weight: 650; }
+    dl.terms { grid-template-columns: minmax(92px, 36%) 1fr; font-size: 14px; }
+    dl.terms dt, dl.terms dd { padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
+    /* tables stay tables: the header is always shown, the first column stays in view and wide ones scroll sideways */
+    .tbl { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    table.stack { min-width: calc(92px + (var(--n, 2) - 1) * 95px); font-size: 13.5px; }
+    table.stack th { white-space: normal; vertical-align: bottom; letter-spacing: .03em; }
+    table.stack th, table.stack td { padding: 8px 9px; } table.stack td { vertical-align: top; }
+    table.stack td code { max-width: 220px; word-break: normal; overflow-wrap: break-word; }
+    table.stack th:first-child, table.stack td:first-child { position: sticky; left: 0; z-index: 1; max-width: min(136px, 36vw); overflow-wrap: break-word; box-shadow: inset -1px 0 var(--line); }
+    table.stack td:first-child { background: var(--paper); } table.stack td:first-child code { max-width: min(118px, calc(36vw - 18px)); }
     .bo td:last-child { white-space: normal; }
     .nav2 a { padding: 10px 12px; font-size: 13.5px; }
     .tabs { display: flex; flex: none; background: var(--paper); border-top: 1px solid var(--line);
@@ -763,10 +759,10 @@ class Child extends Parent {
 }` },
     { p: "Static parts run **once**, when the class is first used. The rest runs for every new object, parent first." } ] },
   { h: "Three words that look alike", b: [
-    { terms: [
-      ["final", "A variable set once, a method nobody may override, or a class nobody may extend."],
-      ["finally", "The block after `try` that runs whether or not something was thrown."],
-      ["finalize()", "An old method the garbage collector might call. Deprecated since Java 9. Never use it."] ] },
+    { tb: { term: true, hd: ["", "Where you use it", "What it does"], rows: [
+      ["final", "On a variable, method or class.", "Set once, no override, or no subclass"],
+      ["finally", "The block after `try`.", "Runs whether or not something was thrown"],
+      ["finalize()", "An old method the garbage collector might call.", "Deprecated since Java 9. Never use it"] ] } },
     { note: "`final List<String> list` means the variable cannot point to another list. You can still **add** to it." } ] },
   { h: "Who can see it", b: [
     { tb: { hd: ["Modifier", "Same class", "Same package", "Subclass elsewhere", "Everyone"], rows: [
@@ -1130,10 +1126,10 @@ System.out.println(list.get(0).name());                      // → Asha` },
       ["Direction", "Forward", "Both ways"],
       ["Can", "`remove`", "`remove`, `set`, `add`"] ] } } ] },
   { h: "Fail-fast and the rest", b: [
-    { terms: [
-      ["Fail-fast", "The loop throws as soon as it notices that someone changed the collection. `ArrayList`, `HashMap`."],
-      ["Snapshot iterator", "Loops over an old copy and never sees new items. `CopyOnWriteArrayList`."],
-      ["Weakly consistent", "Never throws, and may or may not show changes made meanwhile. `ConcurrentHashMap`."] ] },
+    { tb: { term: true, hd: ["Kind of loop", "If the collection changes meanwhile", "Examples"], rows: [
+      ["Fail-fast", "Throws as soon as it notices the change.", "`ArrayList`, `HashMap`"],
+      ["Snapshot iterator", "Loops over an old copy and never sees new items.", "`CopyOnWriteArrayList`"],
+      ["Weakly consistent", "Never throws, and may or may not show the changes.", "`ConcurrentHashMap`"] ] } },
     { cap: "Removing in a loop", code:
 `var list = new ArrayList<>(List.of(1, 2, 3, 4));
 try {
@@ -1716,10 +1712,10 @@ System.out.println(log);                              // → work 5` },
         }
     }
 }` },
-    { terms: [
-      ["Deadlock", "Two threads each hold what the other needs. Nobody moves again."],
-      ["Livelock", "Both keep reacting to each other and stay busy, but no work gets done."],
-      ["Starvation", "One thread hardly ever gets its turn, because others always go first."] ] } ] },
+    { tb: { term: true, hd: ["Problem", "What happens", "Are the threads busy?"], rows: [
+      ["Deadlock", "Two threads each hold what the other needs. Nobody moves again.", "No, they wait"],
+      ["Livelock", "Both keep reacting to each other, but no work gets done.", "Yes, for nothing"],
+      ["Starvation", "One thread hardly ever gets its turn.", "The others are"] ] } } ] },
   { h: "Interview questions", b: [ { qa: [
     ["How do you prevent deadlock?", "Take locks in one fixed order, hold them briefly, use `tryLock` with a timeout, or need only one lock."],
     ["How do you find a deadlock in production?", "Take a thread dump with `jcmd <pid> Thread.print` or `jstack`. It prints “Found one Java-level deadlock” with both threads."],
@@ -1975,10 +1971,11 @@ System.out.println(java.sql.Date.class.getClassLoader().getName());      // → 
   { h: "Young and old", b: [
     { p: "Most objects die young. So the heap is split, and the young part is cleaned often and quickly." },
     { ol: ["New objects go to **Eden**.", "Eden is full: a **minor GC** copies the living ones to a **survivor** space.", "Each round survived adds one to the object’s age.", "Old enough (at most 15 rounds)? It moves to the **old generation**.", "Old generation fills up: a bigger collection is needed."] },
+    { tb: { term: true, hd: ["Collection", "What it cleans", "How often"], rows: [
+      ["Minor GC", "Only the young generation.", "Frequent and short"],
+      ["Major GC", "The old generation.", "Rarer and longer"],
+      ["Full GC", "The whole heap, usually while everything is stopped.", "Should be rare. Often a sign of trouble"] ] } },
     { terms: [
-      ["Minor GC", "Cleans only the young generation. Frequent and short."],
-      ["Major GC", "Cleans the old generation. Rarer and longer."],
-      ["Full GC", "Cleans the whole heap, usually while everything is stopped. Often a sign of trouble."],
       ["Stop-the-world", "All your threads pause while the collector does a step."],
       ["Promotion", "A long-living object moves from young to old."] ] } ] },
   { h: "Which collector?", b: [
@@ -2137,9 +2134,10 @@ class EmailListener {
       ["`session.timeout.ms`", "45 s", "No heartbeat for this long: removed"],
       ["`max.poll.interval.ms`", "5 min", "Work between two polls took longer: removed"],
       ["`max.poll.records`", "500", "Most records per poll"] ] } },
+    { tb: { term: true, hd: ["Kind", "Partitions given up", "Effect"], rows: [
+      ["Eager rebalance", "Everyone gives up all partitions, then gets new ones.", "The whole group stops for a moment"],
+      ["Cooperative rebalance", "Only the partitions that must move are given up.", "The rest keep going"] ] } },
     { terms: [
-      ["Eager rebalance", "Everyone gives up all partitions, then gets new ones. The whole group stops for a moment."],
-      ["Cooperative rebalance", "Only the partitions that must move are given up. The rest keep going."],
       ["Static membership", "A fixed `group.instance.id`, so a quick restart does not trigger any sharing out."] ] },
     { note: "Group rebalances again and again? Usually the work per poll is too slow. Lower `max.poll.records`, or raise `max.poll.interval.ms`. Kafka 4 also has a new group protocol where the broker plans this (`group.protocol=consumer`)." } ] },
   { h: "Idempotent producer", b: [
@@ -2982,7 +2980,7 @@ function codeFig(src, cap, lang) {
 }
 function table(tb) {
   const mono = tb.mono || [], wide = tb.hd.length > 1, lab = j => tb.hd.length > 2 && !tb.term && tb.hd[j] ? ` data-l="${esc(tb.hd[j])}"` : "";
-  const w = el("div", "tbl"), t = el("table", wide ? "stack" : "");
+  const w = el("div", "tbl"), t = el("table", wide ? "stack" : ""); t.style.setProperty("--n", tb.hd.length);
   t.innerHTML = `<thead><tr>${tb.hd.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` + tb.rows.map(r => "<tr>" + r.map((v, j) =>
     mono.includes(j) ? `<td${j ? ` class="wide"${lab(j)}` : ""}><code>${esc(v)}</code></td>`
     : `<td${j ? ` class="wide"${lab(j)}` : ""}>${j && tb.term ? `<span class="hid">${md(v)}</span>` : md(v)}</td>`).join("") + "</tr>").join("") + "</tbody>";
